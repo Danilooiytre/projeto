@@ -25,7 +25,7 @@ box-sizing:border-box;
     --switch-bg-url:url(./assets/sun.svg);
 }
 
-body{
+body {
 background: var(--bg-url) no-repeat top center/cover;
 Height: 100vh;
 }
@@ -128,7 +128,7 @@ ul li a{
     text-decoration: none;
     font-weight: 500;
 
-    transition:background 0,2s;
+    transition:background 0.2s;
 }
 
 /*pseudo-selector */
