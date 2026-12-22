@@ -36,18 +36,19 @@ body * {
 }
 
 #container{
-width: 100px;
+width: 100%;
 max-width: 588px;
-margin: auto;
+margin: 56px  auto 0;
 padding: 0 24px;
 }
 /*profile*/
 #profile{
-    text-align:center;
-    padding: 25px;}
+    text-align: center;
+    padding: 24px;}
 
 #profile img{
     width: 112px;
+    border-radius:50%;
 }
 
 #profile p{
@@ -58,17 +59,17 @@ margin-top: 8px;
 /* switch */
 #switch{ 
     position: relative;
-    width: 62px;
+    width: 112px;
     
     
-    margin: 4px auto;
+    margin: 0px auto;
 
 }
 #switch button{
     width: 32px;
     height: 32px;
     background:white var(--switch-bg-url) no-repeat center;
-    border: 0;
+    border: 0 auto;
     border-radius: 50%;
 
 
@@ -77,16 +78,21 @@ margin-top: 8px;
     left: 0;
     z-index: 1;
     transform: translatey(-50%);
+   
+    animation: slide-back 0.2s;
 }
 .light #switch button{
-right: 0;
-left: initial;
+animation: slide-in 0.4s forwards;
+
+#switch button:hover{
+outline: 8px solid var(--highlight-color);
+}
     
 }
 
 #switch span {
     display: block;
-width: 62px;
+width: 64px;
 height: 24px;
 /* background-color-dark-mode */
 background: var(--surface-color);
@@ -164,12 +170,31 @@ footer{
     font-size: 14px;}
 
 
-    /*Media Queries */
-    @media screen and (min-width: 700px){
-        :root{
-            --bg-url:url(./assets/bg-desktop.jpg);
+    /* Media Queries */
+    @media (min-width: 700px){
+        :root {
+            --bg-url: url(./assets/bg-desktop.jpg);
         }
         .light{
-            --bg-url:url(./assets/bg-desktop-light.jpg);
+            --bg-url: url(./assets/bg-desktop-light.jpg);
+        }
+    }
+
+    /*keyframes*/
+    @keyframes slide-in{
+        from{ 
+            left: 0;
+
+        }
+        To{
+            left: 50%;
+        }
+    }
+    @keyframes slide-back{
+        from{
+            left: 50%;
+        }
+        to{
+            left: 0;
         }
     }
